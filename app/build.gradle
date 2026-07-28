@@ -1,0 +1,102 @@
+plugins {
+    id 'java'
+    id 'org.springframework.boot' version '3.5.0'
+    id 'io.spring.dependency-management' version '1.1.7'
+    id 'application'
+}
+
+group = 'org.example'
+version = '1.0.0'
+
+repositories {
+    mavenCentral()
+}
+
+ext {
+    lombokVersion = '1.18.38'
+    jjwtVersion = '0.12.7'
+    modelMapperVersion = '3.2.4'
+}
+
+dependencies {
+
+    // =========================
+    // SPRING BOOT CORE
+    // =========================
+    implementation 'org.springframework.boot:spring-boot-starter'
+
+    // =========================
+    // WEB / REST APIs
+    // =========================
+    implementation 'org.springframework.boot:spring-boot-starter-web'
+
+    // =========================
+    // SECURITY
+    // =========================
+    implementation 'org.springframework.boot:spring-boot-starter-security'
+
+    // =========================
+    // OAUTH2 RESOURCE SERVER
+    // =========================
+    implementation 'org.springframework.boot:spring-boot-starter-oauth2-resource-server'
+
+    // =========================
+    // JPA + HIBERNATE
+    // =========================
+    implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
+
+    // =========================
+    // MYSQL DRIVER
+    // =========================
+    runtimeOnly 'com.mysql:mysql-connector-j'
+
+    // =========================
+    // ACTUATOR
+    // =========================
+    implementation 'org.springframework.boot:spring-boot-starter-actuator'
+
+    // =========================
+    // MODEL MAPPER
+    // =========================
+    implementation "org.modelmapper:modelmapper:${modelMapperVersion}"
+
+    // =========================
+    // JWT
+    // =========================
+    implementation "io.jsonwebtoken:jjwt-api:${jjwtVersion}"
+    runtimeOnly "io.jsonwebtoken:jjwt-impl:${jjwtVersion}"
+    runtimeOnly "io.jsonwebtoken:jjwt-jackson:${jjwtVersion}"
+
+    // =========================
+    // LOMBOK
+    // =========================
+    compileOnly "org.projectlombok:lombok:${lombokVersion}"
+    annotationProcessor "org.projectlombok:lombok:${lombokVersion}"
+
+    testCompileOnly "org.projectlombok:lombok:${lombokVersion}"
+    testAnnotationProcessor "org.projectlombok:lombok:${lombokVersion}"
+
+    // =========================
+    // APACHE KAFKA
+    // =========================
+    implementation 'org.springframework.kafka:spring-kafka'
+
+    // =========================
+    // TESTING
+    // =========================
+    testImplementation 'org.springframework.boot:spring-boot-starter-test'
+}
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(21)
+    }
+}
+
+tasks.named('test') {
+    useJUnitPlatform()
+}
+
+application {
+    mainClass = 'org.example.App'
+}
